@@ -1,0 +1,16 @@
+[package]
+name = "ovrtone-link-helper"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-or-later"
+description = "Joins an Ableton Link session and shares it with programs on this computer over 127.0.0.1"
+publish = false
+
+[dependencies]
+# Rust bindings for Ableton Link (GPL-2.0-or-later). Needs CMake and LLVM (libclang) to build.
+rusty_link = "0.4.9"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
